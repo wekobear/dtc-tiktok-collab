@@ -1,0 +1,12 @@
+.local-data/
+output/
+._*
+
+.DS_Store
+node_modules/
+*.sqlite
+*.sqlite-*
+*.log
+*.db
+*.db-wal
+*.db-shm

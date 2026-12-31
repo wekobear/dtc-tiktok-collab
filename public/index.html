@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>伙伴工作台 · 达人合作 v{{VERSION}}</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="login-screen" class="login-screen" aria-labelledby="login-heading">
+  <div class="login-card">
+    <div class="login-brand"><span class="brand-mark" aria-hidden="true">合</span><span class="eyebrow">CREATOR DESK · v{{VERSION}}</span></div>
+    <h1 id="login-heading">进入合作工作台</h1><p>内置达人均为合成的<b>脱敏示例数据</b>。</p>
+    <form id="login-form"><fieldset id="login-fields"><label>测试身份<select id="login-username" name="username" autocomplete="username">
+      <option value="alpha-admin">A 团队 · 管理员</option><option value="alpha-editor">A 团队 · 运营 A</option><option value="alpha-viewer">A 团队 · 只读成员</option><option value="beta-admin">B 团队 · 管理员（隔离测试）</option>
+    </select></label><label><span>临时登录码 <code id="login-account">alpha-admin</code></span><input id="login-password" name="password" type="password" autocomplete="off" required maxlength="128" placeholder="从启动终端复制对应登录码"></label>
+    <div id="login-error" class="form-error" role="alert"></div><button id="login-submit" class="primary" type="submit">登录工作台</button></fieldset></form>
+    <div class="login-note"><b>本机体验 · 一键切换测试角色</b>
+      <p>在本机用 A 团队管理员（alpha-admin）登录，点顶栏的「运营 A」或「只读」体验权限，点「管理员」切回。操作仍记在管理员名下。</p>
+      <p>局域网访问或更换团队时，请用对应身份的登录码。服务重启后需重新取码，已保存资料保留。</p>
+    </div>
+  </div>
+</section>
+<div id="workspace" hidden>
+<a class="skip-link" href="#main-content">跳到合作工作区</a>
+<aside class="sidebar"><a class="brand" href="#"><span class="brand-mark">合</span><div>伙伴工作台<small>CREATOR DESK</small></div></a>
+<div class="workspace-label"><b id="team-name">合成团队</b><span>LOCAL SERVER</span></div>
+<nav aria-label="主导航">
+<button class="nav-button active" data-view="creators" aria-current="page"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h18"/></svg></span>达人合作 <b id="nav-count">8</b></button>
+<button class="nav-button" data-view="activity"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/><path d="M12 8v5l3 2"/></svg></span>活动记录</button>
+<button class="nav-button" data-view="settings"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></span>阶段设置</button>
+<button class="nav-button" data-view="guide"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .8-1.5 1-1.5 3M12 17h.01"/></svg></span>使用说明</button>
+</nav>
+<div class="sidebar-bottom"><div class="local-dot"></div><strong>本机服务端共享保存</strong><p>v{{VERSION}} · SQLite<br>未上线 · 仅合成资料</p></div></aside>
+<main id="main-content" tabindex="-1">
+<header class="topbar">
+<div class="account-row"><div class="breadcrumbs">工作空间 <span>/</span> <b id="breadcrumb">达人合作</b></div>
+<div class="account-actions"><span id="current-user" class="operator"></span>
+  <div id="role-preview" role="group" aria-label="本机体验，切换测试角色" hidden>
+    <span>体验角色</span><button data-role="manager">管理员</button><button data-role="editor">运营 A</button><button data-role="viewer">只读</button>
+  </div>
+  <button id="refresh-button" class="quiet">刷新共享资料</button><button id="logout-button" class="quiet">退出登录</button></div>
+</div>
+<nav class="work-tools" aria-label="跨境工具与周报">
+  <a data-port="5400" target="_blank" rel="noopener noreferrer">← 跨境矩阵总门户<small>（5400）</small></a>
+  <a data-port="5402" target="_blank" rel="noopener noreferrer">去 P072 生成拍摄 Brief<small>（5402）</small></a>
+  <a data-port="5401" target="_blank" rel="noopener noreferrer">去 P071 审投放素材<small>（5401）</small></a>
+  <button type="button" id="print-button" class="text-button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h2"/></svg>打印合作周报</button>
+</nav>
+</header>
+<div class="content">
+<div class="review-banner"><span class="badge-dot"></span><b>脱敏示例数据</b><span>SQLite 共享保存</span><button id="export-button" class="text-button">导出本团队资料 ↗</button></div>
+<div id="storage-warning" class="warning" hidden role="alert"></div>
+<section id="view-creators">
+<div class="page-heading"><div><div class="eyebrow">CREATOR PARTNERSHIPS</div><h1>达人合作</h1><p>从建立联系到内容交付，让每一步都有跟进。</p></div><button id="add-button" class="primary">＋ 新建达人</button></div>
+<div class="metrics" id="metrics"></div>
+<div class="section-heading"><h2>合作工作台 <span id="result-count"></span></h2><span class="subtle" id="saved-status"></span></div>
+<div class="toolbar">
+<label class="search-label"><span>⌕</span><input id="search" aria-label="搜索达人或下一步" placeholder="搜索达人、账号或下一步…"></label>
+<select id="owner-filter" aria-label="按负责人筛选"></select><select id="stage-filter" aria-label="按阶段筛选"></select>
+<label class="check-label"><input type="checkbox" id="overdue-filter">仅看逾期</label><button id="clear-filters" class="quiet">清除筛选</button></div>
+<div class="table-wrap"><table><thead><tr><th>达人 / 账号</th><th>市场 / 类目</th><th>负责人</th><th>合作阶段</th><th>下一步 / 截止时间</th><th></th></tr></thead><tbody id="creator-rows"></tbody></table>
+<div id="empty-state" class="empty" hidden><div>⌕</div><h3>没有符合条件的合作</h3><p>试试更换筛选条件，或新建一位演示达人。</p><button id="empty-clear" class="secondary">清除筛选</button></div></div>
+<div class="footer-note"><span>●</span> 阶段名称是设计假设，可在「阶段设置」修改。已完成合作不计入逾期。</div>
+</section>
+<section id="view-activity" hidden><div class="page-heading"><div class="eyebrow">ACTIVITY</div><h1>变化都有记录。</h1><p>服务端记录已认证的操作者；不代表真实联系或物流事件。</p></div><div id="activity-list" class="activity-panel"></div></section>
+<section id="view-settings" hidden><div class="page-heading"><div class="eyebrow">WORKFLOW</div><h1>用团队熟悉的语言。</h1><p>可修改六个阶段名称。顺序和验收规则保持固定，防止历史记录失去含义。仅管理员可以修改。</p></div><form id="settings-form" class="settings-card"><p id="stage-draft" class="subtle" role="status" hidden></p><div id="stage-fields"></div><p class="subtle">本版阶段是设计假设。寄样准备只记录方案；最终完成需交付链接和验收说明。</p><div id="settings-error" class="form-error" role="alert"></div><button class="primary" type="submit">保存阶段名称</button></form></section>
+<section id="view-guide" hidden><div class="page-heading"><div class="eyebrow">REVIEW GUIDE</div><h1>五分钟走完一次合作。</h1><p>本机或同一局域网内的成员使用各自的临时登录码，点击「刷新共享资料」即可查看本团队已保存的合作。</p></div><div class="guide-grid">
+<article class="guide-card"><span class="guide-number">01</span><h3>新建一位演示达人</h3><p>填写名称、合成账号、负责人、下一步和截止时间。重复账号会被拦截。</p></article>
+<article class="guide-card"><span class="guide-number">02</span><h3>推进合作并留下原因</h3><p>打开详情，先保存资料，再逐阶段推进。可以带原因退回上一阶段。</p></article>
+<article class="guide-card"><span class="guide-number">03</span><h3>记录草案，完成合作验收</h3><p>需要寄样时填写样品方案。最终完成前保存内容链接和验收说明，例如 example.com 的演示链接。</p></article></div>
+<div class="guide-detail"><h2>本轮可验收范围</h2><p><b>已实现：</b>测试身份登录、团队隔离、角色与负责人限制、服务端资料保存、筛选、阶段推进、草案记录、活动日志、阶段改名与导出。</p><p><b>权限：</b>管理员可编辑本团队全部资料和阶段；运营 A 只可新建及编辑自己负责的合作；只读成员可浏览和导出本团队资料。权限由服务端复核。</p><p><b>保存方式：</b>记录写入本机项目的 SQLite 数据库。同团队成员在另一浏览器登录后点击「刷新共享资料」可读取；本版不自动推送变化。遇到版本冲突时先保留所需文字，再关闭详情并刷新。</p><p><b>模拟与限制：</b>账户和资料均为合成测试用途。尚无正式账户管理、跨设备云同步、附件、邀请邮件或 TikTok/物流接入。本版只在运行服务的电脑上保存资料。</p><p>不会读取或迁移旧版浏览器资料，不提供导入和重置入口。服务重启后需使用新临时登录码，已保存合作资料保留。请勿输入真实达人、地址、电话或密码。</p></div>
+</section></div></main></div>
+<article id="weekly-report" aria-label="达人合作周报"></article>
+<dialog id="creator-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><div><div class="eyebrow" id="dialog-kicker">NEW CREATOR</div><h2 id="dialog-title">新建达人</h2></div><button type="button" class="icon-button" data-close="creator-dialog" aria-label="关闭达人详情">×</button></div>
+<form id="creator-form" autocomplete="off" novalidate><div class="drawer-body">
+<div class="detail-stage" id="detail-stage" hidden></div>
+<div class="form-section"><h3>达人资料</h3><div class="form-grid">
+<label>达人名称 <span>*</span><input name="name" maxlength="80" required placeholder="例如：Mira Home · 演示"></label>
+<label>TikTok 账号 <span>*</span><input name="handle" maxlength="31" required placeholder="demo_creator_01"></label>
+<label>市场 <span>*</span><input name="market" maxlength="30" required placeholder="例如：泰国"></label>
+<label>内容类目<input name="category" maxlength="50" placeholder="例如：家居"></label>
+</div></div>
+<div class="form-section"><h3>合作安排</h3><div class="form-grid"><label>负责人 <span>*</span><select name="ownerId" required></select></label><label>下一步截止 <span>*</span><input type="date" name="dueDate" required></label></div>
+<label>下一步行动 <span>*</span><input name="nextAction" maxlength="200" required placeholder="写清接下来需要处理的事"></label><label>合作备注<textarea name="notes" rows="2" maxlength="2000" placeholder="仅录入合成资料"></textarea></label></div>
+<details class="draft-section" open><summary>寄样方案 <em>草案 · 不会寄出</em></summary>
+<label class="check-label"><input type="checkbox" name="sampleRequired">本次合作需要寄样（须填样品名称）</label><div class="form-grid"><label>样品名称<input name="sampleProduct" maxlength="120" placeholder="演示产品或规格"></label><label>数量<input type="number" name="sampleQuantity" min="1" max="100" step="1" value="1" required></label></div><label>方案备注<input name="sampleReference" maxlength="500" placeholder="不填写真实地址、电话或物流信息"></label></details>
+<details class="draft-section"><summary>内容交付 <em>草案 · 不会发布</em></summary><label>内容要求<textarea name="contentBrief" maxlength="1000" rows="2"></textarea></label><div class="form-grid"><label>计划交付日期<input type="date" name="contentDueDate"></label><label>内容链接<input type="url" name="contentUrl" maxlength="1000" placeholder="https://example.com/demo"></label></div><label>验收说明<textarea name="reviewNote" maxlength="500" rows="2" placeholder="完成合作前填写；仅表示演示验收"></textarea></label></details>
+<div id="transition-section" class="form-section" hidden><h3>推进合作</h3><p class="subtle">先保存上方资料，再推进阶段。每次变更都会写入日志。</p><label>阶段变更说明<textarea id="transition-reason" rows="2" maxlength="500" placeholder="填写推进或退回的原因"></textarea></label><div class="transition-actions"><button type="button" id="back-stage" class="secondary">退回上一阶段</button><button type="button" id="next-stage" class="primary">推进到下一阶段</button></div></div>
+<div id="record-activity" class="form-section" hidden></div>
+</div><div class="dialog-footer"><div id="form-error" class="form-error" role="alert"></div><div class="footer-buttons"><span class="subtle">* 必填 · 保存至本机服务端</span><button type="submit" id="save-creator" class="primary">创建达人</button></div></div></form></dialog>
+<dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text"><div class="dialog-heading"><h2 id="confirm-title"></h2></div><p id="confirm-text"></p><div class="footer-buttons"><button id="confirm-cancel" class="secondary">取消</button><button id="confirm-ok" class="primary">确认</button></div></dialog>
+<div id="request-status" class="request-status" hidden role="status" aria-live="polite">正在与本机服务通信…</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>
